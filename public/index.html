@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NordByte — Tecnologia com Verdade</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- TELA DE BOAS-VINDAS (escolha de tema) -->
+  <div id="welcome-screen" class="welcome-screen">
+    <div class="welcome-inner">
+      <div class="welcome-logo">
+        <img src="/images/logo.png" alt="NordByte Blog" class="welcome-logo-img" />
+      </div>
+      <p class="welcome-tagline">Tecnologia. Verificada.</p>
+      <p class="welcome-sub">Escolha como quer ler</p>
+      <div class="theme-picker d-flex gap-3 justify-content-center flex-wrap">
+        <button class="theme-btn dark-btn" data-theme="dark" onclick="selectTheme('dark')">
+          <div class="theme-preview dark-preview">
+            <div class="prev-bar"></div>
+            <div class="prev-card"></div>
+            <div class="prev-card short"></div>
+          </div>
+          <span>Escuro</span>
+        </button>
+        <button class="theme-btn light-btn" data-theme="light" onclick="selectTheme('light')">
+          <div class="theme-preview light-preview">
+            <div class="prev-bar"></div>
+            <div class="prev-card"></div>
+            <div class="prev-card short"></div>
+          </div>
+          <span>Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="app" class="app-wrapper hidden">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-custom">
+      <div class="container-fluid px-2 px-md-3">
+        <a href="#" class="navbar-brand d-flex align-items-center" onclick="goHome()">
+          <img src="/images/logo.png" alt="NordByte" class="nav-logo-img" />
+        </a>
+        
+        <!-- Botão toggle para mobile -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <!-- Categorias -->
+          <div class="nav-cats ms-0 ms-lg-3 me-auto">
+            <button class="cat-btn active" data-cat="todos" onclick="setCategory('todos')">Todos</button>
+            <button class="cat-btn" data-cat="tecnologia" onclick="setCategory('tecnologia')">Tech</button>
+            <button class="cat-btn" data-cat="ia" onclick="setCategory('ia')">IA</button>
+            <button class="cat-btn" data-cat="jogos" onclick="setCategory('jogos')">Jogos</button>
+            <button class="cat-btn d-none d-lg-inline-block" data-cat="sistemas" onclick="setCategory('sistemas')">Sistemas</button>
+            <button class="cat-btn d-none d-lg-inline-block" data-cat="gadgets" onclick="setCategory('gadgets')">Gadgets</button>
+          </div>
+
+          <!-- Ações da navbar -->
+          <div class="nav-actions d-flex gap-2 align-items-center ms-auto ms-lg-0">
+            <!-- Busca -->
+            <div class="search-wrap position-relative">
+              <button class="search-toggle-btn" id="search-toggle-btn" onclick="toggleSearch()" title="Buscar" aria-label="Abrir busca">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+              <div class="search-input-wrap hidden" id="search-input-wrap">
+                <input type="search" id="search-input" class="search-input" placeholder="Buscar notícias…" autocomplete="off" oninput="onSearchInput(this.value)" onkeydown="onSearchKeydown(event)" aria-label="Buscar notícias" />
+                <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" aria-label="Limpar busca">✕</button>
+              </div>
+            </div>
+
+            <!-- Seletor de idioma -->
+            <div class="lang-picker notranslate" translate="no">
+              <span class="lang-icon" aria-hidden="true">🌐</span>
+              <select id="lang-select" aria-label="Selecionar idioma" onchange="changeLanguage(this.value)">
+                <option value="pt">Português</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="it">Italiano</option>
+              </select>
+            </div>
+
+            <!-- Toggle tema -->
+            <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema">
+              <span class="icon-sun">☀</span>
+              <span class="icon-moon">☾</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker-label">AO VIVO</div>
+      <div class="ticker-track" id="ticker-track">
+        <span class="ticker-item">Carregando notícias...</span>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+      <div class="container-fluid px-2 px-md-3">
+        <!-- GRID DE NOTÍCIAS -->
+        <section class="news-section">
+          <div class="section-header d-flex align-items-center gap-3 mb-4">
+            <h2 id="section-title" class="mb-0">Últimas Notícias</h2>
+            <span class="section-badge" id="news-count">—</span>
+          </div>
+          <div class="news-grid row g-3 g-md-4" id="news-grid">
+            <!-- Skeletons enquanto carrega -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card skeleton"></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card skeleton"></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card skeleton"></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card skeleton"></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card skeleton"></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card skeleton"></div>
+            </div>
+          </div>
+          <div class="load-more-wrap text-center mt-5">
+            <button class="load-more-btn btn btn-outline-primary" id="load-more-btn" onclick="loadMore()">
+              Carregar mais
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- MODAL DE NOTÍCIA -->
+    <div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content modal-custom">
+          <button class="btn-close modal-close" onclick="closeModal()" aria-label="Fechar"></button>
+          <div class="modal-body" id="modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer border-top mt-5 py-4">
+      <div class="container-fluid px-2 px-md-3">
+        <div class="footer-inner text-center">
+          <span class="footer-logo"><img src="/images/logo.png" alt="NordByte" class="footer-logo-img" /></span>
+          <span class="footer-copy d-block mt-2">Notícias verificadas por IA · Fontes: The Verge, Ars Technica, TechCrunch & mais</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Google Translate (hidden, controlled via custom select) -->
+  <div id="google_translate_element" style="display:none;"></div>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'pt',
+        includedLanguages: 'pt,en,es,de,fr,it',
+        autoDisplay: false,
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- App JS -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
